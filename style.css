@@ -1,0 +1,209 @@
+:root {
+    --dk-violet: hsl(268, 75%, 9%);
+    --lt-violet: hsl(268, 47%, 21%);
+    --lt-violet2: hsl(281, 89%, 26%);
+    --vb-violet: hsl(285, 91%, 52%);
+    --vb-violet2: hsl(290, 70%, 36%);
+    --vb-yellow: hsl(52, 100%, 62%);
+    --pl-white: hsl(0, 0%, 100%);
+    --vb-cyan: hsl(176, 100%, 44%);
+    --vb-cyan2: hsl(177, 92%, 70%);
+    --dk-text: hsl(198, 20%, 13%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'League Spartan', sans-serif;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        231deg, 
+        rgba(22, 6, 40, 1), 
+        rgba(52, 28, 79, 1), 
+        rgba(88, 7, 125, 1)
+    );
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+}
+
+h1 {
+    color: var(--pl-white);
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+/* Display Container */
+.display-container {
+    position: relative;
+    background-color: var(--dk-violet);
+    border-radius: 1rem;
+    border-bottom: 0.35rem solid var(--lt-violet2);
+    margin: 1rem 0;
+    padding-top: 0.35rem;
+}
+
+.display {
+    width: 100%;
+    background-color: transparent;
+    padding: 1.15rem 1rem;
+    color: var(--vb-yellow);
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    padding-right: 3.25rem;
+    border: none;
+}
+
+.display::placeholder {
+    position: absolute;
+    top: 50%;
+    left: 1.5rem;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: var(--vb-yellow);
+    opacity: 0.65;
+    text-transform: uppercase;
+}
+
+.display-container button {
+    position: absolute;
+    top: 50%;
+    right: 1.5rem;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* COPY MESSAGE */
+[data-copyMsg] {
+    position: absolute;
+    top: -30px;
+    right: 10px;
+    background: var(--lt-violet2);
+    padding: 4px 8px;
+    color: var(--vb-yellow);
+    font-size: 14px;
+    border-radius: 5px;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+[data-copyMsg].active {
+    opacity: 1;
+}
+
+/* Input Container */
+.input-container {
+    width: 100%;
+    background-color: var(--dk-violet);
+    border-radius: 1rem;
+    padding: 2rem;
+    border-bottom: 0.35rem solid var(--lt-violet2);
+}
+
+.length-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.length-container p {
+    color: var(--pl-white);
+    font-size: 1.2rem;
+}
+
+.length-container p:nth-child(2) {
+    color: var(--vb-yellow);
+    font-size: 1.5rem;
+}
+
+/* Range Slider */
+input[type="range"] {
+    width: 100%;
+    margin-top: 1rem;
+    height: 5px;
+    background: var(--lt-violet2);
+    border-radius: 5px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--vb-yellow);
+    cursor: pointer;
+}
+
+/* Checkbox Styling */
+.input-container > div input[type="checkbox"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--vb-cyan);
+    border-radius: 0.35rem;
+    cursor: pointer;
+    position: relative;
+}
+
+.input-container > div input[type="checkbox"]:checked {
+    background-color: var(--vb-cyan);
+}
+
+.input-container > div label {
+    color: var(--pl-white);
+    margin-left: 10px;
+    font-size: 1.1rem;
+}
+
+/* Strength Container */
+.strength-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.75rem;
+    margin-bottom: 2rem;
+}
+
+.strength-container p {
+    color: var(--pl-white);
+    font-size: 1.3rem;
+}
+
+.indicator {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: gray;
+}
+
+/* Generate Button */
+.generateButton {
+    width: 100%;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 1rem 0;
+    color: var(--vb-yellow);
+    background-color: var(--vb-violet);
+    border-radius: 0.75rem;
+    border-bottom: 0.35rem solid var(--vb-yellow);
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
